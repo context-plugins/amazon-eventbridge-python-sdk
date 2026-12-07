@@ -1,0 +1,32 @@
+from __future__ import annotations
+
+from pydantic import Field
+from typing_extensions import NotRequired, TypedDict
+
+from ..core import UNSET, Optional, RFC3339DateTime, SdkBaseModel
+from .enums.connection_state import ConnectionStateOrStr
+
+
+class DeauthorizeConnectionResponse(SdkBaseModel):
+    connection_arn: Optional[str] = Field(default=UNSET, alias="ConnectionArn")
+    """The ARN of the connection that authorization was removed from."""
+
+    connection_state: Optional[ConnectionStateOrStr] = Field(default=UNSET, alias="ConnectionState")
+    """The state of the connection."""
+
+    creation_time: Optional[RFC3339DateTime] = Field(default=UNSET, alias="CreationTime")
+    """A time stamp for the time that the connection was created."""
+
+    last_modified_time: Optional[RFC3339DateTime] = Field(default=UNSET, alias="LastModifiedTime")
+    """A time stamp for the time that the connection was last updated."""
+
+    last_authorized_time: Optional[RFC3339DateTime] = Field(default=UNSET, alias="LastAuthorizedTime")
+    """A time stamp for the time that the connection was last authorized."""
+
+
+class DeauthorizeConnectionResponseDict(TypedDict):
+    connection_arn: NotRequired[str]
+    connection_state: NotRequired[ConnectionStateOrStr]
+    creation_time: NotRequired[RFC3339DateTime]
+    last_modified_time: NotRequired[RFC3339DateTime]
+    last_authorized_time: NotRequired[RFC3339DateTime]
